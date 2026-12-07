@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>剪刀石頭布 終極大對決</title>
+  <style>
+    body {
+      margin: 0; padding: 20px; background: #0f172a; color: #f8fafc;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex; flex-direction: column; align-items: center; min-height: 100vh;
+    }
+    .container { max-width: 550px; width: 100%; }
+    .btn-home { display: inline-block; text-decoration: none; color: #94a3b8; margin-bottom: 15px; font-size: 0.9rem; }
+    .btn-home:hover { color: white; }
+    .card {
+      background: #1e293b; border-radius: 16px; padding: 25px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4); border: 1px solid #334155; text-align: center;
+    }
+    h1 { color: #38bdf8; margin-top: 0; }
+    input {
+      width: 100%; padding: 12px; margin: 8px 0 16px; border-radius: 8px;
+      border: 1px solid #475569; background: #0f172a; color: white; font-size: 1rem; box-sizing: border-box;
+    }
+    .btn {
+      width: 100%; padding: 12px; border: none; border-radius: 10px; font-size: 1.05rem;
+      font-weight: bold; cursor: pointer; color: white; background: #2563eb; transition: 0.2s;
+    }
+    .btn:hover { background: #1d4ed8; }
+    .hidden { display: none; }
+    .scoreboard {
+      display: flex; justify-content: space-around; background: #0f172a;
+      padding: 15px; border-radius: 12px; margin: 15px 0; font-size: 1.2rem; font-weight: bold;
+    }
+    .choices { display: flex; gap: 12px; justify-content: center; margin: 20px 0; }
+    .choice-btn {
+      flex: 1; padding: 18px 10px; font-size: 1.8rem; border-radius: 14px; border: 2px solid #334155;
+      background: #0f172a; color: white; cursor: pointer; transition: 0.2s;
+    }
+    .choice-btn:hover { border-color: #38bdf8; transform: translateY(-4px); }
+    .choice-btn span { display: block; font-size: 0.9rem; margin-top: 6px; }
+    .result-msg { font-size: 1.15rem; min-height: 55px; margin-top: 10px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="btn-home">⬅️ 返回遊戲基地</a>
+    <div class="card">
+      <h1>✊✋✌️ 剪刀石頭布 終極大對決</h1>
+      <p style="color:#94a3b8;">規則：先獲得 5 勝的一方就是最終贏家！</p>
+
+      <div id="setup">
+        <div style="text-align:left;">
+          <label>請輸入你的冒險者名字：</label>
+          <input type="text" id="name" value="念">
+          <label>請選擇你的使用裝備：</label>
+          <input type="text" id="equip" value="黃金鍵盤">
+        </div>
+        <button class="btn" onclick="start()">⚔️ 進入競技場</button>
+      </div>
+
+      <div id="arena" class="hidden">
+        <div id="hero-info" style="color:#fbbf24; font-size:0.95rem; margin-bottom:10px;"></div>
+        <div id="round-text" style="color:#94a3b8;">第 1 回合</div>
+        <div class="scoreboard">
+          <div style="color:#34d399;">你：<span id="p-score">0</span> 勝</div>
+          <div style="color:#f87171;">電腦：<span id="c-score">0</span> 勝</div>
+        </div>
+        <div class="choices" id="choice-btns">
+          <button class="choice-btn" onclick="play('剪刀')">✌️<span>剪刀</span></button>
+          <button class="choice-btn" onclick="play('石頭')">✊<span>石頭</span></button>
+          <button class="choice-btn" onclick="play('布')">✋<span>布</span></button>
+        </div>
+        <div class="result-msg" id="msg">請選擇你要出的拳！</div>
+        <button class="btn hidden" id="again-btn" onclick="reset()" style="background:#10b981; margin-top:15px;">🔄 再玩一次</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let pWins = 0, cWins = 0, round = 1, hero = "";
+    function start() {
+      hero = document.getElementById('name').value.trim() || "冒險者";
+      const eq = document.getElementById('equip').value.trim() || "黃金鍵盤";
+      document.getElementById('hero-info').textContent = `冒險者【${hero}】｜裝備【${eq}】`;
+      document.getElementById('setup').classList.add('hidden');
+      document.getElementById('arena').classList.remove('hidden');
+    }
+    function play(pChoice) {
+      const opts = ["剪刀", "石頭", "布"];
+      const cChoice = opts[Math.floor(Math.random() * 3)];
+      let text = `🤖 電腦出了：【${cChoice}】<br>`;
+      if (pChoice === cChoice) {
+        text += "🤝 平手！沒有人得分。";
+      } else if ((pChoice === "剪刀" && cChoice === "布") || (pChoice === "石頭" && cChoice === "剪刀") || (pChoice === "布" && cChoice === "石頭")) {
+        pWins++;
+        text += "<span style='color:#34d399; font-weight:bold;'>🎉 這回合你贏了！</span>";
+      } else {
+        cWins++;
+        text += "<span style='color:#f87171; font-weight:bold;'>💥 這回合電腦贏了！</span>";
+      }
+      document.getElementById('p-score').textContent = pWins;
+      document.getElementById('c-score').textContent = cWins;
+      if (pWins === 5 || cWins === 5) {
+        document.getElementById('choice-btns').classList.add('hidden');
+        document.getElementById('again-btn').classList.remove('hidden');
+        text += pWins === 5
+          ? `<br><br>🏆 <strong>恭喜【${hero}】以 ${pWins} : ${cWins} 成為剪刀石頭布大師！</strong>`
+          : `<br><br>💻 <strong>很可惜，電腦以 ${cWins} : ${pWins} 獲得了最終勝利！</strong>`;
+      } else {
+        round++;
+        document.getElementById('round-text').textContent = `第 ${round} 回合`;
+      }
+      document.getElementById('msg').innerHTML = text;
+    }
+    function reset() {
+      pWins = 0; cWins = 0; round = 1;
+      document.getElementById('p-score').textContent = 0;
+      document.getElementById('c-score').textContent = 0;
+      document.getElementById('round-text').textContent = "第 1 回合";
+      document.getElementById('msg').textContent = "請選擇你要出的拳！";
+      document.getElementById('choice-btns').classList.remove('hidden');
+      document.getElementById('again-btn').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
