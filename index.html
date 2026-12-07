@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d1c">
+  <title>念的遊戲基地｜遊戲大廳</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d1c;
+      --panel: rgba(19, 27, 52, .82);
+      --text: #f4f7ff;
+      --muted: #a8b2d1;
+      --cyan: #42e8ff;
+      --purple: #a78bfa;
+      --line: rgba(255,255,255,.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      font-family: "Segoe UI", "Noto Sans TC", sans-serif;
+      background:
+        radial-gradient(ellipse at 15% 10%, rgba(66,232,255,.16), transparent 34%),
+        radial-gradient(ellipse at 85% 25%, rgba(167,139,250,.18), transparent 35%),
+        linear-gradient(145deg, #090d1c, #10162b 55%, #090d1c);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .16;
+      background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+    .wrap { width: min(1100px, calc(100% - 40px)); margin: auto; position: relative; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; }
+    .logo { font-weight: 900; letter-spacing: 2px; color: var(--cyan); text-shadow: 0 0 18px #42e8ff66; }
+    .status { color: var(--muted); font-size: .85rem; border: 1px solid var(--line); padding: 8px 13px; border-radius: 99px; }
+    .hero { text-align: center; padding: 72px 0 54px; }
+    .eyebrow { color: var(--cyan); font-size: .78rem; font-weight: 800; letter-spacing: 4px; }
+    h1 { margin: 16px 0 14px; font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1.08; font-weight: 950; letter-spacing: 2px; }
+    h1 span { background: linear-gradient(90deg, #42e8ff, #a78bfa 58%, #ff8bd1); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .intro { color: var(--muted); font-size: 1.05rem; line-height: 1.8; margin: 0 auto; max-width: 600px; }
+    .section-title { display: flex; align-items: center; gap: 14px; margin: 14px 0 22px; font-size: 1rem; letter-spacing: 2px; }
+    .section-title::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, var(--line), transparent); }
+    .games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; padding-bottom: 70px; }
+    .card {
+      position: relative; overflow: hidden; display: flex; flex-direction: column;
+      min-height: 330px; padding: 28px; border: 1px solid var(--line);
+      border-radius: 22px; background: linear-gradient(145deg, rgba(26,37,70,.92), rgba(13,19,39,.94));
+      box-shadow: 0 18px 50px rgba(0,0,0,.25); transition: transform .25s, border-color .25s, box-shadow .25s;
+    }
+    .card:hover { transform: translateY(-7px); border-color: rgba(66,232,255,.55); box-shadow: 0 22px 55px rgba(34,205,255,.12); }
+    .card::before { content: ""; position: absolute; width: 190px; height: 190px; border-radius: 50%; right: -65px; top: -75px; filter: blur(2px); opacity: .18; }
+    .rps::before { background: var(--cyan); }
+    .dice::before { background: var(--purple); }
+    .game-icon { width: 72px; height: 72px; display: grid; place-items: center; border-radius: 18px; font-size: 2.3rem; background: rgba(255,255,255,.07); border: 1px solid var(--line); }
+    .tag { color: var(--cyan); font-size: .72rem; font-weight: 800; letter-spacing: 2px; margin-top: 24px; }
+    .dice .tag { color: var(--purple); }
+    h2 { margin: 8px 0 10px; font-size: 1.65rem; }
+    .desc { color: var(--muted); line-height: 1.75; margin: 0 0 25px; flex: 1; }
+    .play {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; padding: 14px 18px; border-radius: 12px; text-decoration: none;
+      color: #06111b; font-weight: 900; letter-spacing: 1px;
+      background: linear-gradient(90deg, var(--cyan), #8df5ff);
+      box-shadow: 0 8px 24px rgba(66,232,255,.2); transition: filter .2s, transform .2s;
+    }
+    .dice .play { background: linear-gradient(90deg, #b8a3ff, #e0a8ff); box-shadow: 0 8px 24px rgba(167,139,250,.2); }
+    .play:hover { filter: brightness(1.12); transform: scale(1.015); }
+    footer { text-align: center; color: #74809f; font-size: .82rem; padding: 0 0 28px; }
+    @media (max-width: 700px) {
+      .hero { padding: 52px 0 38px; }
+      .games { grid-template-columns: 1fr; }
+      .card { min-height: 300px; }
+      header { padding: 20px 0; }
+      .status { font-size: .72rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">N念 GAME HUB</div>
+      <div class="status">● SYSTEM ONLINE　|　遊戲大廳</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">WELCOME TO MY ARCADE</div>
+        <h1><span>念的遊戲基地</span></h1>
+        <p class="intro">準備好接受挑戰了嗎？選擇你的遊戲，展開一場精彩對決！<br>你的下一場勝利，就從這裡開始。</p>
+      </section>
+
+      <section aria-label="遊戲列表">
+        <div class="section-title">SELECT YOUR GAME <span style="color:#7d89a8;font-size:.75rem">／ 選擇遊戲</span></div>
+        <div class="games">
+          <article class="card rps">
+            <div class="game-icon" aria-hidden="true">✊</div>
+            <div class="tag">GAME 01　・　CLASSIC BATTLE</div>
+            <h2>猜拳終極大對決</h2>
+            <p class="desc">石頭、剪刀、布，經典心理戰正式開打！猜測對手的出招，運用你的直覺與策略，拿下最後勝利。</p>
+            <a class="play" href="rps.html">開始遊玩 <span aria-hidden="true">➜</span></a>
+          </article>
+
+          <article class="card dice">
+            <div class="game-icon" aria-hidden="true">🎲</div>
+            <div class="tag">GAME 02　・　LUCKY CHALLENGE</div>
+            <h2>擲雙骰子大對決</h2>
+            <p class="desc">命運就在骰子落下的瞬間！擲出兩顆骰子，比一比誰的點數更高，看看今天誰是幸運王。</p>
+            <a class="play" href="dice.html">開始遊玩 <span aria-hidden="true">➜</span></a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>© 2026 念的遊戲基地　・　HAVE FUN & GOOD LUCK!</footer>
+  </div>
+</body>
+</html>
